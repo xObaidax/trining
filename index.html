@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Softra — Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:          #12121a; 
+            --surface:     rgba(255, 255, 255, 0.03); 
+            --surface-2:   rgba(20, 20, 30, 0.6);     
+            --border:      rgba(255, 255, 255, 0.12); 
+            --border-glow: rgba(212, 175, 55, 0.4);
+            --cream:       #f5f1e8;
+            --cream-dim:   #a09a8f;
+            --gold:        #d4af37;
+            --gold-light:  #f4d03f;
+            --gold-dim:    #8b7355;
+            --bronze:      #cd7f32;
+            --violet:      #4a3f6b;
+            --shadow:      rgba(0, 0, 0, 0.5);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--cream);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ━━━━━━━━━ خلفية زجاجية مضيئة ━━━━━━━━━ */
+        body::before {
+            content: '';
+            position: fixed; inset: 0; z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(74, 63, 107, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(205, 127, 50, 0.1) 0%, transparent 50%);
+            filter: blur(60px); 
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed; inset: 0; z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* ━━━━━━━━━ SPLASH SCREEN ━━━━━━━━━ */
+        #splash {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #0a0a0f; 
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; cursor: pointer; user-select: none; transition: opacity 0s;
+        }
+        #splash.fade-out { transition: opacity 1s ease; opacity: 0; pointer-events: none; }
+        #splash-canvas { position: absolute; inset: 0; pointer-events: none; }
+        
+        .splash-inner {
+            position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px;
+            opacity: 0; animation: splashIn 1s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards;
+        }
+        @keyframes splashIn { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        .splash-logo {
+            width: 100px; height: 100px;
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: visible;
+            animation: splashLogoGlow 2.8s ease-in-out infinite; margin-bottom: 6px;
+            background: transparent;
+        }
+        
+        .splash-logo img {
+            width: 100%; height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
+        }
+
+        @keyframes splashLogoGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(212,175,55,0.2)); }
+            50%      { filter: drop-shadow(0 0 40px rgba(212,175,55,0.5)); }
+        }
+        
+        .splash-sep { width: 1px; height: 44px; background: linear-gradient(to bottom, rgba(212,175,55,0.7), transparent); margin: 2px 0; }
+        .splash-welcome { font-size: 0.88rem; color: var(--cream-dim); letter-spacing: 0.04em; font-family: -apple-system, 'SF Pro Text', sans-serif; direction: rtl; text-align: center; margin-bottom: 2px; }
+        .splash-name {
+            font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 7vw, 3.5rem); font-weight: 600; font-style: italic;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--bronze) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;
+        }
+        .splash-tagline { font-family: 'Inter', sans-serif; font-size: 0.58rem; color: var(--gold); letter-spacing: 0.35em; text-transform: uppercase; margin-top: 4px; opacity: 0.85; }
+
+        /* ━━━━━━━━━ LOGO BAR ━━━━━━━━━ */
+        .logo-bar {
+            display: flex; align-items: center; justify-content: space-between; padding: 18px 24px;
+            background: rgba(18, 18, 26, 0.6); 
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
+        }
+        .logo-slot { display: flex; align-items: center; gap: 12px; }
+        
+        .logo-mark {
+            width: 48px; height: 48px; 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; 
+            position: relative; overflow: hidden;
+            background: transparent;
+            box-shadow: none;
+        }
+        .logo-mark img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .logo-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--cream); line-height: 1.1; letter-spacing: 0.03em; }
+        .logo-tagline { font-size: 0.65rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 2px; }
+        .logo-bar-right { font-size: 0.7rem; color: var(--cream-dim); letter-spacing: 0.06em; text-align: right; line-height: 1.7; }
+
+        /* ━━━━━━━━━ HERO ━━━━━━━━━ */
+        .hero { text-align: center; padding: 60px 20px 50px; position: relative; z-index: 1; }
+        .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.35em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; opacity: 0; animation: fadeInUp 0.8s ease forwards; }
+        .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 300; font-style: italic; color: var(--cream); line-height: 1.0; margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.8s ease 0.1s forwards; }
+        .hero-title span { font-style: normal; font-weight: 600; background: linear-gradient(135deg, var(--gold), var(--bronze)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { color: var(--cream-dim); font-size: 0.85rem; font-weight: 300; letter-spacing: 0.04em; max-width: 380px; margin: 0 auto; line-height: 1.7; opacity: 0; animation: fadeInUp 0.8s ease 0.2s forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ━━━━━━━━━ BOTTOM NAV ━━━━━━━━━ */
+        .nav-wrapper {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            z-index: 99; width: 90%; max-width: 400px;
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 26px; padding: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(212, 175, 55, 0.06);
+        }
+        .nav-tabs { display: flex; justify-content: center; gap: 6px; }
+        .nav-tab { flex: 1; padding: 0; background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; position: relative; outline: none; border-radius: 20px; overflow: hidden; }
+        .nav-tab-inner { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px 8px; font-size: 0.75rem; font-weight: 500; color: rgba(245, 241, 232, 0.7); letter-spacing: 0.04em; text-transform: uppercase; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); position: relative; z-index: 2; }
+        .nav-tab.active .nav-tab-inner { color: var(--bg); font-weight: 700; }
+        .nav-tab::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--gold), var(--bronze)); border-radius: 20px; transform: scale(0); transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); z-index: 1; }
+        .nav-tab.active::before { transform: scale(1); }
+        .tab-icon { font-size: 0.95rem; transition: transform 0.3s ease; }
+        .nav-tab.active .tab-icon { transform: scale(1.2) rotate(5deg); }
+
+        /* ━━━━━━━━━ MAIN CONTENT & CARDS ━━━━━━━━━ */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 0 16px 120px; position: relative; z-index: 1; }
+        .menu-section { display: none; padding-top: 40px; opacity: 0; transform: translateY(15px); transition: opacity 0.5s ease, transform 0.5s ease; }
+        .menu-section.active { display: block; }
+        .menu-section.fade-in { opacity: 1; transform: translateY(0); }
+        .section-header { text-align: center; margin-bottom: 36px; }
+        .section-eyebrow { font-size: 0.65rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 300; font-style: italic; color: var(--cream); margin-bottom: 10px; line-height: 1.1; }
+        .section-desc { color: var(--cream-dim); font-size: 0.82rem; font-weight: 300; letter-spacing: 0.03em; }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            border-radius: 16px; overflow: hidden;
+            opacity: 0; transform: translateY(20px) scale(0.95);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer; position: relative;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+        }
+        .card.loaded { opacity: 1; transform: translateY(0) scale(1); }
+        .card:active { transform: scale(0.97); border-color: var(--gold); }
+        .card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 1; }
+        .card:active::before { opacity: 1; }
+        .card-media { position: relative; height: 140px; overflow: hidden; }
+        .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); display: block; }
+        .card:active .card-media img { transform: scale(1.1); }
+        .card-media-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(18, 18, 26, 0.9) 100%); }
+        .badge-video { position: absolute; top: 10px; left: 10px; background: rgba(212, 175, 55, 0.2); backdrop-filter: blur(6px); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-light); font-size: 0.65rem; padding: 3px 8px; border-radius: 16px; letter-spacing: 0.04em; z-index: 2; }
+        .card-body { padding: 14px 12px 16px; position: relative; z-index: 2; }
+        .card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--cream); margin-bottom: 6px; line-height: 1.2; }
+        .card-desc { font-size: 0.72rem; color: var(--cream-dim); font-weight: 300; line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--gold); line-height: 1; flex-shrink: 0; }
+        .card-price small { font-size: 0.65rem; color: var(--cream-dim); font-family: 'Inter', sans-serif; font-weight: 400; margin-left: 2px; }
+        .btn-details { background: linear-gradient(135deg, var(--gold), var(--bronze)); border: none; color: var(--bg); font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 600; padding: 7px 12px; border-radius: 20px; cursor: pointer; letter-spacing: 0.03em; position: relative; overflow: hidden; transition: all 0.3s ease; outline: none; flex-shrink: 0; box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3); }
+        .btn-details::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.4); transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
+        .btn-details:active::before { width: 200px; height: 200px; }
+        .btn-details:active { transform: scale(0.95); box-shadow: 0 1px 4px rgba(212, 175, 55, 0.5); }
+
+        /* ━━━━━━━━━ MODAL ━━━━━━━━━ */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 1000; align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity 0.35s ease; }
+        .modal-overlay.open { display: flex; }
+        .modal-overlay.fade-in { opacity: 1; }
+        .modal { 
+            background: rgba(30, 30, 40, 0.85); 
+            backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); 
+            border: 1px solid var(--border-glow); border-radius: 20px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; transform: translateY(25px) scale(0.95); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); scrollbar-width: thin; scrollbar-color: var(--border) transparent; 
+        }
+        .modal-overlay.fade-in .modal { transform: translateY(0) scale(1); }
+        .modal-media { height: 240px; overflow: hidden; border-radius: 20px 20px 0 0; position: relative; }
+        .modal-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .modal-media-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(30, 28, 45, 0.95) 100%); }
+        .modal-close { position: absolute; top: 14px; right: 14px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15); color: var(--cream); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 2; }
+        .modal-close:active { background: var(--gold); color: var(--bg); transform: rotate(90deg) scale(1.1); }
+        .modal-body { padding: 24px 22px 28px; }
+        .modal-category { font-size: 0.65rem; letter-spacing: 0.28em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+        .modal-name { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; color: var(--cream); margin-bottom: 6px; line-height: 1.1; }
+        .modal-price { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--gold); margin-bottom: 20px; }
+        .modal-price small { font-size: 0.8rem; font-family: 'Inter', sans-serif; color: var(--cream-dim); font-weight: 300; }
+        .modal-divider { height: 1px; background: linear-gradient(to right, var(--gold-dim), transparent); margin-bottom: 18px; }
+        .modal-label { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+        .modal-desc { color: var(--cream-dim); font-size: 0.88rem; font-weight: 300; line-height: 1.8; }
+        .modal-video-wrap { margin-top: 24px; }
+        .modal-video { width: 100%; border-radius: 12px; outline: none; margin-top: 8px; background: #000; border: 1px solid var(--border); }
+        .modal::-webkit-scrollbar { width: 4px; }
+        .modal::-webkit-scrollbar-track { background: transparent; }
+        .modal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+        /* ━━━━━━━━━ FOOTER ━━━━━━━━━ */
+        .site-footer { border-top: 1px solid var(--border); padding: 40px 20px 110px; text-align: center; background: rgba(18, 18, 26, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); position: relative; z-index: 1; }
+        .footer-owner { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 600; font-style: italic; background: linear-gradient(135deg, var(--gold), var(--bronze), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; letter-spacing: 0.02em; }
+        .footer-info { color: var(--cream-dim); font-size: 0.75rem; letter-spacing: 0.06em; line-height: 1.8; }
+        .footer-gold { color: var(--gold); font-weight: 500; }
+
+        /* ━━━━━━━━━ RESPONSIVE ━━━━━━━━━ */
+        @media (max-width: 480px) {
+            .logo-bar { padding: 14px 16px; }
+            .logo-bar-right { display: none; }
+            .hero { padding: 50px 16px 40px; }
+            .nav-wrapper { bottom: 12px; width: 94%; padding: 6px; }
+            .nav-tab-inner { font-size: 0.72rem; padding: 12px 6px; gap: 4px; }
+            .main-content { padding: 0 12px 100px; }
+            .cards-grid { gap: 10px; }
+            .card-media { height: 120px; }
+            .card-body { padding: 10px 10px 12px; }
+            .card-name { font-size: 0.95rem; }
+            .card-desc { font-size: 0.68rem; margin-bottom: 10px; }
+            .card-price { font-size: 1.1rem; }
+            .btn-details { font-size: 0.65rem; padding: 6px 10px; }
+            .modal-body { padding: 20px 18px 24px; }
+            .modal-name { font-size: 1.5rem; }
+            .modal-media { height: 200px; }
+        }
+        @media (min-width: 768px) { .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } .card-media { height: 180px; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+    </style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" role="presentation" aria-hidden="true">
+    <canvas id="splash-canvas"></canvas>
+    <div class="splash-inner">
+        <div class="splash-logo">
+            <img src="YOUR_LOGO_URL_HERE" alt="Softra Logo">
+        </div>
+        <div class="splash-sep"></div>
+        <p class="splash-welcome">Bienvenue</p>
+        <h1 class="splash-name">Softra</h1>
+        <p class="splash-tagline">Restaurant</p>
+    </div>
+</div>
+
+<!-- LOGO BAR -->
+<header class="logo-bar">
+    <div class="logo-slot">
+        <div class="logo-mark">
+            <img src="YOUR_LOGO_URL_HERE" alt="Softra">
+        </div>
+        <div class="logo-text-wrap">
+            <div class="logo-name">Softra</div>
+            <div class="logo-tagline">Restaurant Sofra</div>
+        </div>
+    </div>
+    <div class="logo-bar-right">Ouvert du Lun au Dim<br>9h–23h30</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <p class="hero-eyebrow">Menu du Restaurant</p>
+    <h1 class="hero-title">Notre <span>Carte</span></h1>
+    <p class="hero-subtitle">Des saveurs soigneusement élaborées, des produits de saison rigoureusement sélectionnés</p>
+</section>
+
+<!-- CONTENT -->
+<main class="main-content">
+    <section class="menu-section active" id="meals">
+        <div class="section-header">
+            <p class="section-eyebrow">Cuisine principale</p>
+            <h2 class="section-title">Plats Principaux</h2>
+            <p class="section-desc">Recettes traditionnelles et créations contemporaines de notre chef</p>
+        </div>
+        <div class="cards-grid" id="meals-grid"></div>
+    </section>
+    <section class="menu-section" id="desserts">
+        <div class="section-header">
+            <p class="section-eyebrow">Douceurs & Gourmandises</p>
+            <h2 class="section-title">Nos Desserts</h2>
+            <p class="section-desc">Une finale sucrée, artisanale et inoubliable</p>
+        </div>
+        <div class="cards-grid" id="desserts-grid"></div>
+    </section>
+    <section class="menu-section" id="drinks">
+        <div class="section-header">
+            <p class="section-eyebrow">Sélection de Boissons</p>
+            <h2 class="section-title">Nos Boissons</h2>
+            <p class="section-desc">Fraîcheur et raffinement pour accompagner chaque plat</p>
+        </div>
+        <div class="cards-grid" id="drinks-grid"></div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-owner">Chef Antoine Dubois</div>
+    <div class="footer-info">©️ 2025 <span class="footer-gold">Softra</span><br>Réservations · <span class="footer-gold">076 923 18 00</span></div>
+</footer>
+
+<!-- BOTTOM NAV -->
+<nav class="nav-wrapper">
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-target="meals"><div class="nav-tab-inner"><span class="tab-icon">🍽️</span> Plats</div></button>
+        <button class="nav-tab" data-target="desserts"><div class="nav-tab-inner"><span class="tab-icon">🍮</span> Desserts</div></button>
+        <button class="nav-tab" data-target="drinks"><div class="nav-tab-inner"><span class="tab-icon">🍷</span> Boissons</div></button>
+    </div>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <div class="modal-media">
+            <button class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+            <img id="modal-img" src="" alt="">
+            <div class="modal-media-overlay"></div>
+        </div>
+        <div class="modal-body">
+            <p class="modal-category" id="modal-category"></p>
+            <h2 class="modal-name" id="modal-name"></h2>
+            <p class="modal-price" id="modal-price"></p>
+            <div class="modal-divider"></div>
+            <p class="modal-label">Description du plat</p>
+            <p class="modal-desc" id="modal-desc"></p>
+            <div class="modal-video-wrap" id="modal-video-wrap" style="display:none">
+                <p class="modal-label">Vidéo de préparation</p>
+                <video id="modal-video" class="modal-video" controls></video>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ━━━━━━━━━ SPLASH ANIMATION ━━━━━━━━━ */
+(function initSplash() {
+    const splashEl = document.getElementById('splash');
+    const canvas   = document.getElementById('splash-canvas');
+    const ctx      = canvas.getContext('2d');
+    let alive      = true;
+    let rafId;
+
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+
+    const TOTAL = 230; const pool = [];
+    for (let i = 0; i < TOTAL; i++) {
+        const sparkle = i < 12;
+        pool.push({ nx: Math.random(), ny: Math.random(), r: sparkle ? 1.3 + Math.random() * 0.8 : 0.22 + Math.random() * 1.35, baseA: 0.18 + Math.random() * 0.78, freq: 0.00025 + Math.random() * 0.0014, phase: Math.random() * Math.PI * 2, gold: Math.random() < 0.19, sparkle });
+    }
+
+    function tick(ts) {
+        if (!alive) return;
+        const w = canvas.width; const h = canvas.height; ctx.clearRect(0, 0, w, h);
+        for (const s of pool) {
+            const x = s.nx * w; const y = s.ny * h;
+            const a = s.baseA * (0.5 + 0.5 * Math.sin(ts * s.freq + s.phase));
+            const c = s.gold ? `rgba(212,175,55,${a.toFixed(3)})` : `rgba(245,241,232,${a.toFixed(3)})`;
+            if (s.sparkle) {
+                const arm = s.r * 3.8; ctx.save(); ctx.globalAlpha = a * 0.85; ctx.strokeStyle = s.gold ? '#d4af37' : '#f5f1e8'; ctx.lineWidth = 0.55;
+                ctx.beginPath(); ctx.moveTo(x - arm, y); ctx.lineTo(x + arm, y); ctx.moveTo(x, y - arm); ctx.lineTo(x, y + arm); ctx.stroke();
+                ctx.beginPath(); ctx.arc(x, y, s.r * 0.42, 0, Math.PI * 2); ctx.fillStyle = c; ctx.globalAlpha = Math.min(a * 1.4, 1); ctx.fill(); ctx.restore();
+            } else { ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); }
+        }
+        rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+
+    function dismiss() {
+        if (!alive) return; alive = false; cancelAnimationFrame(rafId); window.removeEventListener('resize', resize);
+        splashEl.classList.add('fade-out'); setTimeout(() => splashEl.remove(), 1100);
+    }
+    const timer = setTimeout(dismiss, 3600);
+    splashEl.addEventListener('click', () => { clearTimeout(timer); dismiss(); });
+})();
+
+/* ━━━━━━━━━ DATA & LOGIC ━━━━━━━━━ */
+const menuData = {
+    meals: [
+        { name: 'Poulet Rôti aux Herbes', price: '24', currency: 'CHF', image: 'https://i.ibb.co/rGW0FMVt/Image-JPEG.jpg', category: 'Volaille', desc: 'Poulet fermier rôti au four avec romarin, thym et ail confit', fullDesc: 'Notre poulet fermier est mariné pendant 12 heures dans un mélange de romarin frais...', video: null },
+        { name: 'Tajine d\'Agneau', price: '32', currency: 'CHF', image: 'https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?w=400&h=300&fit=crop', category: 'Viande', desc: 'Épaule d\'agneau mijotée aux épices douces', fullDesc: 'Un tajine généreux préparé avec une épaule d\'agneau fondante...', video: null },
+        { name: 'Risotto aux Champignons', price: '19', currency: 'CHF', image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400&h=300&fit=crop', category: 'Végétarien', desc: 'Riz Arborio crémeux aux champignons sauvages', fullDesc: 'Un risotto onctueux à l\'italienne...', video: null },
+        { name: 'Saumon Grillé', price: '28', currency: 'CHF', image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop', category: 'Poisson', desc: 'Filet de saumon Label Rouge grillé', fullDesc: 'Un filet de saumon Label Rouge grillé à la perfection...', video: null },
+        { name: 'Entrecôte Grillée', price: '36', currency: 'CHF', image: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&h=300&fit=crop', category: 'Bœuf', desc: 'Pièce de bœuf 300g, beurre Maître d\'Hôtel', fullDesc: 'Une pièce de bœuf d\'exception de 300g...', video: null },
+        { name: 'Pâtes aux Fruits de Mer', price: '26', currency: 'CHF', image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop', category: 'Pâtes · Océan', desc: 'Linguines fraîches aux crevettes', fullDesc: 'Des linguines artisanales al dente...', video: 'https://www.w3schools.com/html/mov_bbb.mp4' }
+    ],
+    desserts: [
+        { name: 'Crème Brûlée', price: '9', currency: 'CHF', image: 'https://images.unsplash.com/photo-1470324161839-ce2bb6fa6bc3?w=400&h=300&fit=crop', category: 'Classique', desc: 'Crème vanille onctueuse sous caramel doré', fullDesc: 'Préparée avec de la crème entière et des gousses de vanille...', video: null },
+        { name: 'Tarte Tatin', price: '11', currency: 'CHF', image: 'https://images.unsplash.com/photo-1587314168485-3236d6183714?w=400&h=300&fit=crop', category: 'Pâtisserie', desc: 'Pommes caramélisées renversées', fullDesc: 'Réalisée avec des pommes Golden caramélisées...', video: null },
+        { name: 'Mousse au Chocolat', price: '8', currency: 'CHF', image: 'https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&h=300&fit=crop', category: 'Chocolat', desc: 'Mousse légère au chocolat noir 70%', fullDesc: 'Une mousse aérienne au chocolat noir Valrhona...', video: null },
+        { name: 'Fondant Cœur Coulant', price: '12', currency: 'CHF', image: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=400&h=300&fit=crop', category: 'Signature', desc: 'Gâteau au chocolat intense', fullDesc: 'Un gâteau individuel cuit à la minute...', video: 'https://www.w3schools.com/html/mov_bbb.mp4' }
+    ],
+    drinks: [
+        { name: 'Limonade Maison', price: '5', currency: 'CHF', image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&h=300&fit=crop', category: 'Sans alcool', desc: 'Citrons pressés, menthe fraîche', fullDesc: 'Préparée chaque matin avec des citrons jaunes...', video: null },
+        { name: 'Café au Lait', price: '4', currency: 'CHF', image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=300&fit=crop', category: 'Chaud', desc: 'Espresso intense avec lait moussé', fullDesc: 'Un espresso double extrait de notre blend maison...', video: null },
+        { name: 'Mojito Virgin', price: '6', currency: 'CHF', image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&h=300&fit=crop', category: 'Sans alcool', desc: 'Menthe fraîche, citron vert', fullDesc: 'Un mojito rafraîchissant préparé avec des feuilles de menthe...', video: null },
+        { name: 'Thé Glacé Pêche', price: '6.50', currency: 'CHF', image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop', category: 'Signature', desc: 'Infusion froide hibiscus et pêche', fullDesc: 'Une boisson signature désaltérante...', video: null }
+    ]
+};
+
+function createCard(item, section, index) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<div class="card-media"><img src="${item.image}" alt="${item.name}" loading="lazy"><div class="card-media-overlay"></div>${item.video ? '<div class="badge-video">▶️ Vidéo</div>' : ''}</div><div class="card-body"><h3 class="card-name">${item.name}</h3><p class="card-desc">${item.desc}</p><div class="card-footer"><div class="card-price">${item.price}<small>${item.currency}</small></div><button class="btn-details" data-section="${section}" data-index="${index}">Détails →</button></div></div>`;
+    return card;
+}
+
+function renderGrid(section) {
+    const grid = document.getElementById(`${section}-grid`); grid.innerHTML = '';
+    menuData[section].forEach((item, i) => { const card = createCard(item, section, i); grid.appendChild(card); setTimeout(() => card.classList.add('loaded'), i * 60); });
+}
+
+renderGrid('meals'); setTimeout(() => document.getElementById('meals').classList.add('fade-in'), 50);
+
+document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        if (tab.classList.contains('active')) return;
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active')); tab.classList.add('active');
+        const current = document.querySelector('.menu-section.active'); const targetId = tab.dataset.target; const target = document.getElementById(targetId);
+        current.classList.remove('fade-in');
+        setTimeout(() => { current.classList.remove('active'); target.classList.add('active'); renderGrid(targetId); setTimeout(() => target.classList.add('fade-in'), 40); }, 240);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+
+const modal = document.getElementById('modal'); const modalImg = document.getElementById('modal-img'); const modalCat = document.getElementById('modal-category'); const modalName = document.getElementById('modal-name'); const modalPric = document.getElementById('modal-price'); const modalDesc = document.getElementById('modal-desc'); const modalVWrp = document.getElementById('modal-video-wrap'); const modalVid = document.getElementById('modal-video'); const modalBtn = document.getElementById('modal-close');
+function openModal(item) {
+    modalImg.src = item.image; modalImg.alt = item.name; modalCat.textContent = item.category || ''; modalName.textContent = item.name; modalPric.innerHTML = `${item.price} <small>${item.currency}</small>`; modalDesc.textContent = item.fullDesc;
+    if (item.video) { modalVid.src = item.video; modalVWrp.style.display = 'block'; } else { modalVid.src = ''; modalVWrp.style.display = 'none'; }
+    modal.classList.add('open'); requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('fade-in'))); document.body.style.overflow = 'hidden';
+}
+function closeModal() { modal.classList.remove('fade-in'); setTimeout(() => { modal.classList.remove('open'); document.body.style.overflow = ''; modalVid.pause(); modalVid.src = ''; }, 300); }
+document.addEventListener('click', e => { if (e.target.classList.contains('btn-details')) { e.stopPropagation(); openModal(menuData[e.target.dataset.section][+e.target.dataset.index]); } });
+modalBtn.addEventListener('click', closeModal); modal.addEventListener('click', e => { if (e.target === modal) closeModal(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
+
+
+
+              <script>
+                              image: 'https://images.unsplash.com/photo-1604908176997-12f656f1ae0f?w=400&h=300&fit=crop'
+
+image: 'https://i.ibb.co/rGW0FMVt/Image-JPEG.jpg'
+
+
+              </script>
+                        </body>
+                        </html>
